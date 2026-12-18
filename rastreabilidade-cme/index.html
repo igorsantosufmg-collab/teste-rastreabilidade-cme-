@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rastreabilidade de instrumentais · CME HC-UFTM · maquete em RA</title>
+<meta name="description" content="Maquete animada do ciclo de um kit cirúrgico com 9 pontos de leitura, para ver em realidade aumentada sobre uma mesa.">
+<meta name="theme-color" content="#2E3A46">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --tinta:#1F262D; --suave:#5B6670; --linha:#DDE2E6; --fundo:#F4F6F8; --kit:#2E3A46; --item:#2F6FDE; --novo:#E3861B; --info:#139A8B; --ouro:#FFB000; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--tinta); background:var(--fundo); }
+  header { padding:18px 20px 8px; max-width:1100px; margin:0 auto; }
+  header h1 { font-size:clamp(20px, 3.2vw, 30px); margin:0 0 4px; letter-spacing:-0.01em; }
+  header p { margin:0; color:var(--suave); font-size:15px; }
+  main { max-width:1100px; margin:0 auto; padding:8px 12px 28px; display:grid; gap:14px; grid-template-columns: minmax(0,1fr); }
+  @media (min-width: 980px) { main { grid-template-columns: minmax(0, 1fr) 320px; } }
+  .palco { position:relative; background:linear-gradient(#EEF1F4, #E2E7EC); border:1px solid var(--linha); border-radius:14px; overflow:hidden; }
+  model-viewer { width:100%; height:min(72vh, 620px); --poster-color: transparent; background:transparent; }
+  .legenda { position:absolute; left:12px; right:12px; bottom:12px; display:flex; gap:12px; align-items:flex-start;
+             background:rgba(255,255,255,0.96); border-radius:12px; padding:12px 14px; border-left:8px solid var(--kit);
+             box-shadow:0 4px 18px rgba(0,0,0,0.12); max-width:560px; transition:opacity .25s; }
+  .legenda.oculta { opacity:0; }
+  .selo { flex:0 0 auto; min-width:44px; height:44px; border-radius:22px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:18px; background:var(--kit); }
+  .legenda h2 { margin:0 0 2px; font-size:21px; }
+  .legenda p { margin:0; font-size:18px; line-height:1.3; }
+  .legenda small { color:var(--suave); font-size:13px; font-weight:600; }
+  .controles { position:absolute; top:10px; right:10px; display:flex; gap:8px; }
+  .controles button, .botao-ra { font:inherit; border:0; cursor:pointer; border-radius:999px; }
+  .controles button { background:rgba(255,255,255,0.92); padding:8px 14px; font-weight:600; font-size:14px; box-shadow:0 2px 8px rgba(0,0,0,0.12); }
+  .botao-ra { position:absolute; top:10px; left:10px; background:var(--ouro); color:#1F1A0E; padding:12px 18px; font-weight:800; font-size:16px; box-shadow:0 3px 12px rgba(0,0,0,0.18); }
+  .barra { height:6px; background:#D5DBE0; }
+  .barra > div { height:100%; width:0; background:var(--ouro); }
+  aside { display:grid; gap:14px; align-content:start; }
+  .cartao { background:#fff; border:1px solid var(--linha); border-radius:14px; padding:14px 16px; }
+  .cartao h3 { margin:0 0 8px; font-size:16px; }
+  .cartao ol, .cartao ul { margin:0; padding-left:20px; font-size:15px; line-height:1.45; }
+  .passos { list-style:none; padding:0 !important; margin:0; display:grid; gap:6px; }
+  .passos li { display:flex; gap:10px; align-items:center; padding:6px 8px; border-radius:8px; cursor:pointer; font-size:15px; }
+  .passos li .s { flex:0 0 auto; width:30px; height:30px; border-radius:15px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:12px; }
+  .passos li.ativo { background:#FFF4D6; font-weight:700; }
+  .qr { display:flex; gap:14px; align-items:center; }
+  .qr img { width:132px; height:132px; image-rendering:pixelated; border:1px solid var(--linha); border-radius:8px; }
+  .nota { color:var(--suave); font-size:13px; }
+  footer { max-width:1100px; margin:0 auto; padding:0 20px 30px; color:var(--suave); font-size:13px; }
+  /* em RA (WebXR no Android) a legenda continua visivel */
+  model-viewer[ar-status="session-started"] .legenda { bottom:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ciclo de um kit cirúrgico: 9 pontos de leitura</h1>
+  <p>Maquete animada da rastreabilidade de instrumentais entre o Arsenal, o centro cirúrgico e a CME do HC-UFTM. Layout ilustrativo, sem escala.</p>
+</header>
+<main>
+  <section>
+    <div class="palco">
+      <model-viewer id="mv" src="maquete_rastreabilidade.glb" ios-src="maquete_rastreabilidade.usdz" poster="poster.jpg"
+        alt="Maquete do centro cirúrgico e da CME com um kit em destaque passando pelos pontos de leitura"
+        ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+        camera-controls touch-action="pan-y" autoplay
+        camera-orbit="0deg 55deg 2.95m" camera-target="0m 0.1m 0m" field-of-view="30deg" min-camera-orbit="auto auto 0.6m" shadow-intensity="0.8" exposure="1.0" interaction-prompt="none">
+        <button slot="ar-button" class="botao-ra">Ver na mesa (RA)</button>
+        <div class="legenda oculta" id="legenda">
+          <div class="selo" id="selo">P7</div>
+          <div><h2 id="titulo"></h2><p id="linhas"></p><small id="passo"></small></div>
+        </div>
+        <div class="controles">
+          <button id="pausa" type="button">Pausar</button>
+          <button id="reinicia" type="button">Recomeçar</button>
+        </div>
+      </model-viewer>
+      <div class="barra"><div id="progresso"></div></div>
+    </div>
+  </section>
+  <aside>
+    <div class="cartao">
+      <h3>Como ver na mesa</h3>
+      <ol>
+        <li>Abra este endereço no celular (leia o QR code).</li>
+        <li>Toque em <b>Ver na mesa (RA)</b>.</li>
+        <li>Aponte a câmera para a mesa e mova o celular devagar até a maquete aparecer.</li>
+        <li>Toque para posicionar. Use dois dedos para girar ou mudar o tamanho.</li>
+      </ol>
+      <p class="nota">iPhone: abre no visualizador de RA da Apple (Safari). Android: Chrome com o app Google Play Services para RA. Tamanho real da maquete: cerca de 1,5 m × 0,66 m; a animação dura cerca de 1 min 30 s e se repete.</p>
+    </div>
+    <div class="cartao">
+      <h3>Pontos de leitura</h3>
+      <ul class="passos" id="lista"></ul>
+    </div>
+    <div class="cartao qr">
+      <img src="qrcode.png" alt="QR code para abrir esta página no celular">
+      <div class="nota">Leia com a câmera do celular para abrir a maquete em realidade aumentada.</div>
+    </div>
+  </aside>
+</main>
+<footer>
+  Projeto de extensão “Rastreabilidade e Controle Logístico de Ativos no HC/UFTM” · Departamento de Engenharia de Produção, UFTM.
+  O kit dourado é o item rastreado; os números e telas são exemplos, sem dados reais.
+</footer>
+<script type="module">
+const COR = { kit:'#2E3A46', item:'#2F6FDE', novo:'#E3861B', info:'#139A8B' };
+const SEG = [{"t0": 0.25, "t1": 3.0, "code": "", "kind": "info", "titulo": "Ciclo de um kit cirúrgico", "linhas": ["9 pontos de leitura, do Arsenal", "à sala cirúrgica e de volta."], "passo": ""}, {"t0": 4.132, "t1": 7.732, "code": "P7", "kind": "kit", "titulo": "Saída do estoque", "linhas": ["O Arsenal lê o contêiner.", "Confere validade e cirurgia."], "passo": "Passo 1 de 9"}, {"t0": 15.232, "t1": 18.832, "code": "P8", "kind": "kit", "titulo": "Entrada no centro cirúrgico", "linhas": ["A circulante lê o contêiner.", "O kit é desta cirurgia?"], "passo": "Passo 2 de 9"}, {"t0": 20.649, "t1": 24.249, "code": "R1", "kind": "novo", "titulo": "Pedido de item avulso", "linhas": ["O Arsenal lê crachá e item.", "O item entra na conta da cirurgia."], "passo": "Passo 3 de 9 · ponto novo"}, {"t0": 34.92, "t1": 38.52, "code": "P1", "kind": "kit", "titulo": "Saída do centro cirúrgico", "linhas": ["Lê o contêiner usado.", "A contagem cirúrgica fechou?"], "passo": "Passo 4 de 9"}, {"t0": 44.35, "t1": 47.95, "code": "P2", "kind": "kit", "titulo": "Entrada na CME", "linhas": ["A área suja lê o contêiner.", "Mede o tempo desde P1."], "passo": "Passo 5 de 9"}, {"t0": 49.362, "t1": 53.762, "code": "P3", "kind": "item", "titulo": "Conferência do retorno", "linhas": ["Leitura item a item.", "Faltou algo? Abre pendência."], "passo": "Passo 6 de 9 · item a item"}, {"t0": 56.427, "t1": 59.227, "code": "", "kind": "info", "titulo": "Lavadora de dupla porta", "linhas": ["Sem leitura: o kit passa", "da área suja ao preparo."], "passo": ""}, {"t0": 60.93, "t1": 65.33, "code": "P4", "kind": "item", "titulo": "Montagem do kit", "linhas": ["Leitura item a item, com foto.", "O kit só fecha completo."], "passo": "Passo 7 de 9 · item a item"}, {"t0": 68.47, "t1": 71.47, "code": "", "kind": "info", "titulo": "Autoclave de barreira", "linhas": ["O ciclo fica ligado ao kit", "na liberação (P5)."], "passo": ""}, {"t0": 72.905, "t1": 76.505, "code": "P5", "kind": "kit", "titulo": "Liberação", "linhas": ["Carga da autoclave aprovada.", "Etiqueta com lote e validade."], "passo": "Passo 8 de 9"}, {"t0": 78.433, "t1": 82.033, "code": "P6", "kind": "kit", "titulo": "Entrada no estoque", "linhas": ["O kit volta à prateleira.", "A validade começa a contar."], "passo": "Passo 9 de 9"}, {"t0": 83.606, "t1": 87.206, "code": "", "kind": "info", "titulo": "Cada leitura grava", "linhas": ["quem leu, o quê, onde e quando:", "a história completa do kit."], "passo": ""}];
+const mv = document.getElementById('mv');
+const leg = document.getElementById('legenda'), selo = document.getElementById('selo');
+const tit = document.getElementById('titulo'), lin = document.getElementById('linhas'), pas = document.getElementById('passo');
+const lista = document.getElementById('lista'), prog = document.getElementById('progresso');
+const DUR = 87.625;
+SEG.filter(s => s.passo).forEach(s => {
+  const li = document.createElement('li'); li.dataset.code = s.code;
+  li.innerHTML = `<span class="s" style="background:${COR[s.kind]}">${s.code}</span><span>${s.titulo}</span>`;
+  li.onclick = () => { mv.currentTime = s.t0 + 0.05; mv.play(); };
+  lista.appendChild(li);
+});
+let atual = null;
+function tick() {
+  const t = mv.currentTime || 0;
+  const s = SEG.find(x => t >= x.t0 && t <= x.t1);
+  if (s !== atual) {
+    atual = s;
+    if (s) {
+      selo.textContent = s.code || 'i'; selo.style.background = COR[s.kind];
+      leg.style.borderLeftColor = COR[s.kind];
+      tit.textContent = s.titulo; lin.innerHTML = s.linhas.join('<br>'); pas.textContent = s.passo || '';
+      leg.classList.remove('oculta');
+    } else leg.classList.add('oculta');
+    for (const li of lista.children) li.classList.toggle('ativo', !!s && li.dataset.code === s.code);
+  }
+  prog.style.width = (100 * (t % DUR) / DUR).toFixed(2) + '%';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+const bp = document.getElementById('pausa');
+bp.onclick = () => { if (mv.paused) { mv.play(); bp.textContent = 'Pausar'; } else { mv.pause(); bp.textContent = 'Continuar'; } };
+document.getElementById('reinicia').onclick = () => { mv.currentTime = 0; mv.play(); bp.textContent = 'Pausar'; };
+</script>
+</body>
+</html>
